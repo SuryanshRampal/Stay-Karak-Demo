@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+
+# Vercel link and its access token: never commit these
+.vercel
+.env*
+
+# local editor and assistant settings
+.claude

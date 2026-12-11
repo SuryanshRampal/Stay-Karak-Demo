@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay Karak: roadside karak, proper address</title>
+  <meta name="description" content="Stay Karak is a concept karak tea brand for Dubai. A portfolio project, not a real business." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f3e6d3" />
+  <!-- Share preview (link cards in email, LinkedIn, WhatsApp). Image and URL must be full addresses. -->
+  <link rel="canonical" href="https://stay-karak.vercel.app/" />
+  <meta property="og:url" content="https://stay-karak.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stay Karak: roadside karak, proper address" />
+  <meta property="og:description" content="A concept karak tea brand for Dubai: identity and website. Portfolio project by Suryansh Rampal." />
+  <meta property="og:image" content="https://stay-karak.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stay Karak wordmark beside a doodled karak cup" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+
+  <!-- Shared doodle defs: line "boil" filters and the halftone dot pattern -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <filter id="boil-0"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <filter id="boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <filter id="boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <circle cx="4.5" cy="4.5" r="2.1" fill="#5a3219" />
+    </pattern>
+  </svg>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="Stay Karak, back to top">Stay Karak<span class="dot">.</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#story">Story</a>
+      <a href="#branches">Branches</a>
+    </nav>
+    <span class="tag">Concept project</span>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Hero -->
+    <section class="hero has-wallpaper">
+      <div class="wallpaper" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <p class="eyebrow">Karak, since the roadside</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Stay</span></span>
+          <span class="line"><span>Karak<span class="dot">.</span></span></span>
+        </h1>
+        <p class="hero__lede">The cafeteria karak you grew up on: strong, sweet, cardamom-heavy. Same recipe, now with a proper address.</p>
+        <a class="btn" href="#menu">See the menu</a>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="0 0 320 400" class="doodle">
+          <defs>
+            <clipPath id="hero-cup-clip">
+              <path d="M68 112 C74 200 86 290 96 356 C98 364 104 368 112 368 L208 368 C216 368 222 364 224 356 C234 290 246 200 252 112 Z" />
+            </clipPath>
+          </defs>
+
+          <g class="steam">
+            <path d="M126 86 C108 64 146 50 128 20" />
+            <path d="M160 82 C142 56 180 42 160 6" />
+            <path d="M194 86 C176 64 214 50 196 22" />
+          </g>
+
+          <g class="boil">
+            <!-- sticker backing -->
+            <path class="sticker-edge" d="M68 112 C74 200 86 290 96 356 C98 364 104 368 112 368 L208 368 C216 368 222 364 224 356 C234 290 246 200 252 112 Z M60 110 C120 98 200 98 260 110 C200 122 120 122 60 110 Z" />
+            <path class="sticker" d="M68 112 C74 200 86 290 96 356 C98 364 104 368 112 368 L208 368 C216 368 222 364 224 356 C234 290 246 200 252 112 Z M60 110 C120 98 200 98 260 110 C200 122 120 122 60 110 Z" />
+
+            <path class="fill fill-paper" d="M68 112 C74 200 86 290 96 356 C98 364 104 368 112 368 L208 368 C216 368 222 364 224 356 C234 290 246 200 252 112 Z" />
+            <path class="fill fill-saffron" d="M78 198 C130 205 190 205 242 198 L234 268 C190 275 130 275 86 268 Z" />
+            <rect class="ht" x="196" y="100" width="70" height="280" clip-path="url(#hero-cup-clip)" />
+            <path class="fill fill-paper" d="M60 110 C120 98 200 98 260 110 C200 122 120 122 60 110 Z" />
+            <path class="fill fill-tea" d="M76 111 C130 104 190 104 244 111 C190 117 130 117 76 111 Z" />
+
+            <path class="drip" d="M96 115 L96 150 C96 162 110 162 110 150 L110 117" />
+            <path class="drip" d="M196 117 L196 136 C196 146 208 146 208 136 L208 115" />
+
+            <path d="M68 112 C74 200 86 290 96 356 C98 364 104 368 112 368 L208 368 C216 368 222 364 224 356 C234 290 246 200 252 112" />
+            <path d="M60 110 C120 98 200 98 260 110 C200 122 120 122 60 110 Z" />
+            <path d="M78 198 C130 205 190 205 242 198 M86 268 C130 275 190 275 234 268" />
+            <text class="tag-text" x="160" y="248" text-anchor="middle" font-size="34" transform="rotate(-5 160 240)">KARAK!</text>
+
+            <path d="M80 392 C140 398 196 398 244 388" />
+          </g>
+
+          <g class="sparks">
+            <path d="M40 70 l18 14" /><path d="M28 104 l22 2" /><path d="M46 40 l10 18" />
+            <path d="M284 74 l-18 14" /><path d="M292 108 l-22 2" />
+          </g>
+          <g class="star-sticker">
+            <path class="star" d="M270 268 l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-18 11 l5 -20 l-15 -13 l20 -2 Z" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Signature moment: the pour -->
+    <section class="pour" aria-label="How we make karak">
+      <div class="pour__inner">
+        <div class="pour__copy">
+          <p class="eyebrow">How it's made</p>
+          <ol class="pour__steps">
+            <li class="pour__step is-active">Strong black tea, boiled hard.</li>
+            <li class="pour__step">Crushed cardamom and a pinch of saffron.</li>
+            <li class="pour__step">Evaporated milk, then boiled again. Slowly.</li>
+            <li class="pour__step">That's karak.</li>
+          </ol>
+          <div class="pour__progress" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="pour__art" aria-hidden="true">
+          <svg viewBox="-20 -64 520 584" class="doodle">
+            <defs>
+              <clipPath id="glass-clip">
+                <path d="M124 184 C126 262 134 380 144 464 C146 474 152 478 162 478 L240 478 C250 478 255 473 256 464 C266 380 274 262 277 184 Z" />
+              </clipPath>
+              <!-- stream stops above the glass floor, so its round end never pokes out under the tea -->
+              <clipPath id="stream-clip">
+                <rect x="-20" y="-64" width="520" height="534" />
+              </clipPath>
+              <clipPath id="pot-clip">
+                <path d="M250 52 C252 30 348 30 350 52 L344 112 C342 124 258 124 256 112 Z" />
+              </clipPath>
+            </defs>
+
+            <path class="pour__saucer" d="M96 506 C160 514 240 514 304 504" />
+            <g class="pour__impact">
+              <path d="M122 468 l-26 -14" /><path d="M116 490 l-30 0" /><path d="M128 446 l-18 -22" />
+              <path d="M280 468 l26 -14" /><path d="M286 490 l30 0" /><path d="M274 446 l18 -22" />
+            </g>
+
+            <!-- Everything that belongs to the glass moves as one: it slides in, hops and stomps -->
+            <g class="pour__glass">
+              <g class="pour__speed">
+                <path d="M300 250 l70 0" /><path d="M310 320 l96 0" /><path d="M300 400 l60 0" />
+              </g>
+              <g class="pour__glass-body">
+              <!-- glass sticker backing -->
+              <path class="sticker-edge" d="M118 180 C120 262 128 380 138 466 C140 478 148 484 160 484 L242 484 C254 484 261 477 262 466 C272 380 280 262 283 180 Z" />
+              <path class="sticker" d="M118 180 C120 262 128 380 138 466 C140 478 148 484 160 484 L242 484 C254 484 261 477 262 466 C272 380 280 262 283 180 Z" />
+              <g clip-path="url(#stream-clip)">
+                <path class="pour__stream" pathLength="1" d="M241 144 C232 196 214 280 210 476" />
+              </g>
+
+              <g clip-path="url(#glass-clip)">
+                <g class="pour__liquid" transform="translate(0 206)">
+                  <path class="pour__wave fill-tea" d="M-100 0 L600 0 L600 320 L-100 320 Z" />
+                  <rect class="ht" x="222" y="10" width="80" height="320" />
+                  <path class="swirl" d="M140 60 C170 38 200 84 236 54" />
+                  <path class="swirl" d="M156 120 C186 104 214 140 246 118" />
+                </g>
+              </g>
+
+              <path d="M118 180 C120 262 128 380 138 466 C140 478 148 484 160 484 L242 484 C254 484 261 477 262 466 C272 380 280 262 283 180" />
+              <path d="M112 180 C160 173 240 173 289 180" />
+              <path class="glint" d="M144 232 C146 290 150 340 154 384" />
+              </g>
+            </g>
+
+            <g class="pour__pot boil">
+             <!-- 1.5x, scaled about the spout tip so the stream still starts at the spout once tilted -->
+             <g transform="translate(212 105) scale(1.5) translate(-212 -105)">
+              <path class="sticker-edge" d="M250 52 C252 30 348 30 350 52 L344 112 C342 124 258 124 256 112 Z M254 76 C236 78 222 86 212 100 L220 106 C228 96 240 90 256 92 Z" />
+              <path class="sticker" d="M250 52 C252 30 348 30 350 52 L344 112 C342 124 258 124 256 112 Z M254 76 C236 78 222 86 212 100 L220 106 C228 96 240 90 256 92 Z" />
+              <path class="fill fill-paper" d="M250 52 C252 30 348 30 350 52 L344 112 C342 124 258 124 256 112 Z" />
+              <rect class="ht" x="312" y="20" width="50" height="110" clip-path="url(#pot-clip)" />
+              <path class="fill fill-saffron" d="M253 74 C290 79 316 79 347 74 L346 88 C316 93 290 93 254 88 Z" />
+              <path d="M250 52 C252 30 348 30 350 52 L344 112 C342 124 258 124 256 112 Z" />
+              <path d="M268 40 C278 18 322 18 332 40" />
+              <path d="M300 18 l0 -8" />
+              <path d="M350 62 C388 60 390 102 346 102" />
+              <path class="fill-paper" d="M254 76 C236 78 222 86 212 100 L220 106 C228 96 240 90 256 92" />
+             </g>
+            </g>
+
+            <g class="steam pour__steam">
+              <path d="M170 160 C152 140 186 126 170 98" />
+              <path d="M200 156 C182 130 218 116 200 82" />
+              <path d="M230 160 C212 140 246 126 230 100" />
+            </g>
+            <g class="sparks pour__sparks">
+              <path d="M96 170 l-22 -12" /><path d="M92 208 l-26 0" /><path d="M104 136 l-14 -20" />
+              <path d="M306 170 l22 -12" /><path d="M310 208 l26 0" /><path d="M298 136 l14 -20" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Story: before / after image reveal -->
+    <section class="story" id="story">
+      <div class="story__intro">
+        <p class="eyebrow">The story</p>
+        <h2 class="display" data-fade>From the roadside to a proper address.</h2>
+        <p class="lede" data-fade>Every Dubai neighbourhood has a cafeteria that makes karak better than anywhere else. We kept the recipe, the fair price and the late nights, then gave it somewhere nicer to stand.</p>
+      </div>
+
+      <figure class="reveal">
+        <div class="reveal__frame">
+          <!-- Each scene sits in a 3:2 box, so overlays line up with the art even when phones crop it -->
+          <div class="reveal__before">
+            <div class="scene">
+              <img src="/scenes/before.webp" srcset="/scenes/before-800.webp 800w, /scenes/before.webp 1536w" sizes="min(100vw, 1100px)" loading="lazy" decoding="async" alt="Doodle of a roadside cafeteria at night: a saffron CAFETERIA sign over a buzzing tube light, a roll-up shutter with a kettle, paper cups and a KARAK · TEA · SANDWICH board, two plastic chairs outside and an old sedan parked at the kerb under a crescent moon." width="1536" height="1024" />
+              <span class="scene__glow" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="reveal__after">
+            <div class="scene">
+              <img src="/scenes/after.webp" srcset="/scenes/after-800.webp 800w, /scenes/after.webp 1536w" sizes="min(100vw, 1100px)" loading="lazy" decoding="async" alt="The same corner by day as a Stay Karak shop: the name painted above a saffron striped awning, a big window with pendant lamps, cups and a menu board, a brown door with a round window, two potted plants, a drive-thru sign and the same sedan at the kerb." width="1536" height="1024" />
+            </div>
+          </div>
+          <div class="reveal__edge" aria-hidden="true">
+            <svg viewBox="0 0 1200 24" preserveAspectRatio="none"><path d="M0 12 Q50 0 100 12 T200 12 T300 12 T400 12 T500 12 T600 12 T700 12 T800 12 T900 12 T1000 12 T1100 12 T1200 12" /></svg>
+          </div>
+        </div>
+        <figcaption class="reveal__captions">
+          <span class="reveal__cap reveal__cap--before">Roadside cafeteria, 2am.</span>
+          <span class="reveal__cap reveal__cap--after">Same karak. New address.</span>
+          <button class="reveal__toggle" type="button" aria-pressed="false">See the before</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. Signature moment: sideways menu -->
+    <section class="menu has-wallpaper" id="menu" aria-label="Menu">
+      <div class="wallpaper" aria-hidden="true"></div>
+      <div class="menu__head">
+        <p class="eyebrow">The menu</p>
+        <h2 class="display">Six things, done properly.</h2>
+      </div>
+
+      <div class="menu__viewport">
+        <ul class="menu__track">
+          <li class="card">
+            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+              <defs><clipPath id="cup-a"><path d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z" /></clipPath></defs>
+              <path class="fill sticker-edge" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" />
+              <path class="fill sticker" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" />
+              <path class="fill fill-paper" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z" />
+              <path class="fill fill-saffron" d="M51 100 C85 105 115 105 149 100 L144 145 C115 150 85 150 56 145 Z" />
+              <rect class="fill ht" x="118" y="40" width="50" height="170" clip-path="url(#cup-a)" />
+              <path class="fill fill-tea" d="M50 51 C85 46 115 46 150 51 C115 55 85 55 50 51 Z" />
+              <path class="fill drip" d="M70 54 L70 78 C70 86 80 86 80 78 L80 55 Z" />
+              <path class="draw" pathLength="1" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52" />
+              <path class="draw" pathLength="1" d="M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" />
+              <path class="draw" pathLength="1" d="M51 100 C85 105 115 105 149 100 M56 145 C85 150 115 150 144 145" />
+              <path class="draw" pathLength="1" d="M70 56 L70 78 C70 86 80 86 80 78 L80 57" />
+              <path class="draw" pathLength="1" d="M84 34 C72 22 94 14 82 2 M118 34 C106 22 128 14 116 2" />
+              <path class="draw stroke-saffron" pathLength="1" d="M22 40 l14 10 M18 70 l16 0 M178 40 l-14 10" />
+            </svg>
+            <h3>Classic Karak</h3>
+            <p>The one from the cafeteria. Strong, sweet, cardamom-forward.</p>
+            <span class="price">AED 7</span>
+          </li>
+          <li class="card">
+            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+              <defs><clipPath id="cup-b"><path d="M50 50 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 150 50 Z" /></clipPath></defs>
+              <path class="fill sticker-edge" d="M46 48 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 154 48 Z" />
+              <path class="fill sticker" d="M46 48 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 154 48 Z" />
+              <path class="fill fill-tea" d="M56 80 C85 86 115 86 144 80 C140 130 136 170 130 198 L70 198 C64 170 60 130 56 80 Z" />
+              <rect class="fill ht" x="112" y="70" width="50" height="140" clip-path="url(#cup-b)" />
+              <path class="draw" pathLength="1" d="M50 50 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 150 50" />
+              <path class="draw" pathLength="1" d="M44 50 C82 45 118 45 156 50" />
+              <path class="draw" pathLength="1" d="M56 80 C85 86 115 86 144 80" />
+              <path class="draw stroke-saffron" pathLength="1" d="M78 108 c6 4 10 0 14 6 M106 128 c6 -4 10 2 16 -2 M84 154 c4 6 10 2 12 8 M112 98 c4 4 8 0 10 6" />
+              <path class="draw glint" pathLength="1" d="M66 96 C68 130 72 160 76 186" />
+              <path class="draw stroke-saffron" pathLength="1" d="M168 160 l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 Z" />
+            </svg>
+            <h3>Zafran Karak</h3>
+            <p>Saffron steeped in the milk overnight. Served in a glass.</p>
+            <span class="price">AED 10</span>
+          </li>
+          <li class="card">
+            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+              <defs><clipPath id="cup-c"><path d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" /></clipPath></defs>
+              <path class="fill sticker-edge" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z" />
+              <path class="fill sticker" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z" />
+              <path class="fill fill-paper" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" />
+              <path class="fill fill-saffron" d="M41 100 C75 105 105 105 139 100 L134 145 C105 150 75 150 46 145 Z" />
+              <rect class="fill ht" x="108" y="40" width="50" height="170" clip-path="url(#cup-c)" />
+              <path class="fill fill-tea" d="M40 51 C75 46 105 46 140 51 C105 55 75 55 40 51 Z" />
+              <path class="fill fill-saffron" d="M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z" />
+              <path class="draw" pathLength="1" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52" />
+              <path class="draw" pathLength="1" d="M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z" />
+              <path class="draw" pathLength="1" d="M41 100 C75 105 105 105 139 100 M46 145 C75 150 105 150 134 145" />
+              <path class="draw" pathLength="1" d="M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z M160 186 l2 8" />
+              <path class="draw" pathLength="1" d="M74 34 C62 22 84 14 72 2 M108 34 C96 22 118 14 106 2" />
+            </svg>
+            <h3>Ginger Karak</h3>
+            <p>Fresh ginger, boiled in from the start. Clears a cold.</p>
+            <span class="price">AED 8</span>
+          </li>
+          <li class="card">
+            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+              <defs><clipPath id="cup-d"><path d="M60 96 L140 96 L134 198 L66 198 Z" /></clipPath></defs>
+              <path class="fill sticker-edge" d="M55 70 C58 120 62 165 66 200 C67 204 70 206 74 206 L126 206 C130 206 133 204 134 200 C138 165 142 120 145 70 Z M48 70 C48 36 152 36 152 70 Z" />
+              <path class="fill sticker" d="M55 70 C58 120 62 165 66 200 C67 204 70 206 74 206 L126 206 C130 206 133 204 134 200 C138 165 142 120 145 70 Z M48 70 C48 36 152 36 152 70 Z" />
+              <path class="fill fill-tea" d="M60 96 L140 96 L134 198 L66 198 Z" />
+              <rect class="fill ht" x="112" y="90" width="40" height="120" clip-path="url(#cup-d)" />
+              <path class="fill fill-paper" d="M74 120 l20 -4 l4 20 l-20 4 Z M106 140 l20 2 l-2 20 l-20 -2 Z M80 158 l18 -6 l6 18 l-18 6 Z" />
+              <path class="draw" pathLength="1" d="M55 70 C58 120 62 165 66 200 C67 204 70 206 74 206 L126 206 C130 206 133 204 134 200 C138 165 142 120 145 70" />
+              <path class="draw" pathLength="1" d="M48 70 C48 36 152 36 152 70 Z" />
+              <path class="draw" pathLength="1" d="M74 120 l20 -4 l4 20 l-20 4 Z M106 140 l20 2 l-2 20 l-20 -2 Z M80 158 l18 -6 l6 18 l-18 6 Z" />
+              <path class="draw stroke-saffron thick" pathLength="1" d="M112 46 L130 6" />
+              <path class="draw" pathLength="1" d="M60 96 C90 100 112 100 140 96" />
+              <path class="draw stroke-saffron" pathLength="1" d="M30 110 l14 4 M28 140 l16 -2 M170 110 l-14 4" />
+            </svg>
+            <h3>Cold Karak</h3>
+            <p>Brewed double strength and poured over ice. For August.</p>
+            <span class="price">AED 12</span>
+          </li>
+          <li class="card">
+            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+              <defs><clipPath id="cup-e"><path d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" /></clipPath></defs>
+              <path class="fill sticker-edge" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M142 190 c0 -14 22 -18 26 -4 c4 14 -26 18 -26 4 Z M160 204 c2 -14 26 -14 26 0 c0 14 -26 14 -26 0 Z" />
+              <path class="fill sticker" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M142 190 c0 -14 22 -18 26 -4 c4 14 -26 18 -26 4 Z M160 204 c2 -14 26 -14 26 0 c0 14 -26 14 -26 0 Z" />
+              <path class="fill fill-paper" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" />
+              <path class="fill fill-saffron" d="M41 100 C75 105 105 105 139 100 L134 145 C105 150 75 150 46 145 Z" />
+              <rect class="fill ht" x="108" y="40" width="50" height="170" clip-path="url(#cup-e)" />
+              <path class="fill fill-tea" d="M40 51 C75 46 105 46 140 51 C105 55 75 55 40 51 Z" />
+              <path class="fill fill-karak" d="M142 190 c0 -14 22 -18 26 -4 c4 14 -26 18 -26 4 Z M160 204 c2 -14 26 -14 26 0 c0 14 -26 14 -26 0 Z" />
+              <path class="draw" pathLength="1" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52" />
+              <path class="draw" pathLength="1" d="M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z" />
+              <path class="draw" pathLength="1" d="M41 100 C75 105 105 105 139 100 M46 145 C75 150 105 150 134 145" />
+              <path class="draw" pathLength="1" d="M74 34 C62 22 84 14 72 2 M108 34 C96 22 118 14 106 2" />
+              <path class="draw stroke-saffron" pathLength="1" d="M170 60 l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 Z" />
+            </svg>
+            <h3>Date Karak</h3>
+            <p>Sweetened with date syrup instead of sugar. Deeper, darker.</p>
+            <span class="price">AED 10</span>
+          </li>
+          <li class="card">
+            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+              <g transform="translate(100 118) rotate(-24) scale(1.25 1.12) translate(-100 -120)">
+                <path class="fill sticker-edge" d="M72 50 C72 34 128 34 128 50 L128 180 C128 200 72 200 72 180 Z" />
+                <path class="fill sticker" d="M72 50 C72 34 128 34 128 50 L128 180 C128 200 72 200 72 180 Z" />
+                <path class="fill fill-paper" d="M72 50 C72 34 128 34 128 50 L128 180 C128 200 72 200 72 180 Z" />
+                <path class="fill fill-saffron" d="M70 120 L130 120 L130 180 C130 202 70 202 70 180 Z" />
+                <path class="fill ht" d="M108 120 L130 120 L130 180 C130 196 118 200 108 200 Z" />
+                <path class="draw" pathLength="1" d="M72 50 C72 34 128 34 128 50 L128 180 C128 200 72 200 72 180 Z" />
+                <path class="draw" pathLength="1" d="M70 120 L130 120 M84 120 L80 196 M116 120 L120 196" />
+                <path class="draw" pathLength="1" d="M78 44 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14" />
+                <path class="draw" pathLength="1" d="M88 66 C100 58 112 64 108 76 C104 88 90 84 92 74" />
+              </g>
+              <path class="draw stroke-saffron" pathLength="1" d="M160 40 l14 -10 M166 66 l18 -2 M40 170 l-14 6" />
+            </svg>
+            <h3>Chips Oman Paratha</h3>
+            <p>Flaky paratha, cheese, crushed chips. The karak's best friend.</p>
+            <span class="price">AED 9</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Branches -->
+    <section class="branches" id="branches">
+      <p class="eyebrow">Branches</p>
+      <h2 class="display" data-fade>Open late. Like it should be.</h2>
+      <ul class="branches__list">
+        <li class="branch" data-fade>
+          <h3>Al Karama</h3>
+          <p>The first counter. Still the busiest.</p>
+          <span class="hours">6am – 3am</span>
+        </li>
+        <li class="branch" data-fade>
+          <h3>Al Quoz</h3>
+          <p>Drive-thru. Honk twice, we'll come out.</p>
+          <span class="hours">Open 24 hours</span>
+        </li>
+        <li class="branch" data-fade>
+          <h3>JLT, Cluster D</h3>
+          <p>Seating, Wi-Fi and a long table for the 4pm break.</p>
+          <span class="hours">7am – 1am</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer has-wallpaper">
+    <div class="wallpaper" aria-hidden="true"></div>
+    <!-- SVG text so the outlines can be drawn on (marker write-on); 100 units = 1em -->
+    <p class="footer__mark">
+      <svg class="footer__sign" viewBox="-6 -82 468 110" style="--vb-h: 110" role="img" aria-label="Stay Karak.">
+        <text class="footer__sign-text" x="0" y="0" font-size="100">Stay Karak<tspan class="dot">.</tspan></text>
+      </svg>
+    </p>
+    <p class="footer__note">Stay Karak is a concept brand, not a real business. Designed and built by Suryansh Rampal as a portfolio project.</p>
+  </footer>
+</body>
+</html>
