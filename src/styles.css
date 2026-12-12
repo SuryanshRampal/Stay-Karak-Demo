@@ -271,7 +271,35 @@ a { color: inherit; }
   rotate: -1deg;
 }
 .card:nth-child(even) { rotate: 1.2deg; }
-.card__art { width: 62%; margin: 0 auto 1.25rem; aspect-ratio: 200 / 220; }
+.card__art { position: relative; width: 62%; margin: 0 auto 1.25rem; aspect-ratio: 200 / 220; perspective: 600px; }
+.card__art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* Sticker peel: the cup lifts off its card, hinged on its left edge, and
+   shows the ingredient sticker stuck underneath. Hover on desktop, tap on
+   phones (main.js adds .is-peeled). Off while the menu is moving. */
+.card__cup {
+  transform-origin: 14% 60%;
+  transition: transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), filter 0.4s ease;
+}
+.card__under {
+  transform: scale(0.86) rotate(-6deg);
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.05s;
+}
+.card.is-peeled .card__cup {
+  transform: translateX(-8%) rotateZ(-8deg) rotateY(-54deg);
+  filter: drop-shadow(10px 8px 0 rgb(90 50 25 / 0.22));
+}
+.card.is-peeled .card__under { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .menu__viewport:not(.is-dragging, .is-moving) .card:hover .card__cup {
+    transform: translateX(-8%) rotateZ(-8deg) rotateY(-54deg);
+    filter: drop-shadow(10px 8px 0 rgb(90 50 25 / 0.22));
+  }
+  .menu__viewport:not(.is-dragging, .is-moving) .card:hover .card__under { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card__cup, .card__under { transition: none; }
+}
 .card h3 { font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.1rem); margin-bottom: 0.5rem; }
 .card p { color: var(--karak-soft); font-size: 0.98rem; margin-bottom: 1.25rem; }
 .price {
@@ -282,6 +310,9 @@ a { color: inherit; }
   rotate: -4deg;
 }
 .no-motion .menu__viewport { overflow-x: auto; padding-bottom: 1rem; }
+/* sideways drag/swipe (see main.js); vertical swipes still scroll the page */
+.menu__viewport.is-draggable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.menu__viewport.is-dragging { cursor: grabbing; }
 
 /* ---------- 5. Branches ---------- */
 .branches { padding: 8rem var(--pad); }
@@ -299,6 +330,13 @@ a { color: inherit; }
 .footer__sign text { fill: currentColor; stroke: currentColor; stroke-width: 0; stroke-linejoin: round; stroke-linecap: round; }
 .footer__sign-text { letter-spacing: -2px; }  /* -0.02em in SVG units; the per-letter copies are placed by position instead */
 .footer__sign .dot { fill: var(--saffron); stroke: var(--saffron); }
+/* tube sign (built in main.js): the core is a little whiter than milk when lit,
+   the halo is a blurred warm copy behind it */
+.footer__sign .tube-core text { fill: #fff8ec; stroke: none; }
+.footer__sign .tube-halo text { fill: #ffd98a; stroke: none; letter-spacing: 0; }
+.footer__sign .tube-halo { filter: url(#tube-glow); }
+.footer__sign .tube-core.dot text { fill: var(--saffron); }
+.footer__sign .tube-halo.dot text { fill: #ffb733; }
 .footer__note { max-width: 52ch; font-size: 0.95rem; color: color-mix(in srgb, var(--milk) 75%, var(--karak)); }
 
 /* ---------- Mobile ---------- */

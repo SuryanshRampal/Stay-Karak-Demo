@@ -27,6 +27,12 @@
     <filter id="boil-0"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
     <filter id="boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
     <filter id="boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <!-- footer sign: a tight bright bloom plus a wide soft one, like a tube's glow -->
+    <filter id="tube-glow" filterUnits="userSpaceOnUse" x="-80" y="-170" width="640" height="290">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="far" />
+      <feMerge><feMergeNode in="far" /><feMergeNode in="near" /></feMerge>
+    </filter>
     <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
       <circle cx="4.5" cy="4.5" r="2.1" fill="#5a3219" />
     </pattern>
@@ -242,105 +248,126 @@
       <div class="menu__viewport">
         <ul class="menu__track">
           <li class="card">
-            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+            <div class="card__art" aria-hidden="true">
+              <svg viewBox="0 0 200 220" class="doodle card__under"><g transform="translate(96 120) rotate(-22)"><path class="fill sticker-edge" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /></g><g transform="translate(134 128) rotate(18)"><path class="fill sticker-edge" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /></g><g transform="translate(116 170) rotate(78)"><path class="fill sticker-edge" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /></g><g transform="translate(148 92)"><path class="fill sticker-edge" d="M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z" /></g><g transform="translate(84 168)"><path class="fill sticker-edge" d="M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z" /></g><g transform="translate(96 120) rotate(-22)"><path class="fill sticker" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /></g><g transform="translate(134 128) rotate(18)"><path class="fill sticker" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /></g><g transform="translate(116 170) rotate(78)"><path class="fill sticker" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /></g><g transform="translate(148 92)"><path class="fill sticker" d="M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z" /></g><g transform="translate(84 168)"><path class="fill sticker" d="M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z" /></g><g transform="translate(96 120) rotate(-22)"><path class="fill fill-saffron" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /><path class="fill ht" d="M0 -28 C21 -16 21 16 0 28 Z" /></g><g transform="translate(134 128) rotate(18)"><path class="fill fill-saffron" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /><path class="fill ht" d="M0 -28 C21 -16 21 16 0 28 Z" /></g><g transform="translate(116 170) rotate(78)"><path class="fill fill-saffron" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /><path class="fill ht" d="M0 -28 C21 -16 21 16 0 28 Z" /></g><g transform="translate(148 92)"><path class="fill fill-karak" d="M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z" /></g><g transform="translate(84 168)"><path class="fill fill-karak" d="M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z" /></g><g transform="translate(96 120) rotate(-22)"><path class="draw" pathLength="1" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /><path class="draw" pathLength="1" d="M0 -20 C6 -8 6 8 0 20" /><path class="draw" pathLength="1" d="M0 28 l0 7" /></g><g transform="translate(134 128) rotate(18)"><path class="draw" pathLength="1" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /><path class="draw" pathLength="1" d="M0 -20 C6 -8 6 8 0 20" /><path class="draw" pathLength="1" d="M0 28 l0 7" /></g><g transform="translate(116 170) rotate(78)"><path class="draw" pathLength="1" d="M0 -28 C21 -16 21 16 0 28 C-21 16 -21 -16 0 -28 Z" /><path class="draw" pathLength="1" d="M0 -20 C6 -8 6 8 0 20" /><path class="draw" pathLength="1" d="M0 28 l0 7" /></g></svg>
+              <svg viewBox="0 0 200 220" class="doodle card__cup">
               <defs><clipPath id="cup-a"><path d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z" /></clipPath></defs>
               <path class="fill sticker-edge" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" />
               <path class="fill sticker" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" />
               <path class="fill fill-paper" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52 Z" />
               <path class="fill fill-saffron" d="M51 100 C85 105 115 105 149 100 L144 145 C115 150 85 150 56 145 Z" />
               <rect class="fill ht" x="118" y="40" width="50" height="170" clip-path="url(#cup-a)" />
-              <path class="fill fill-tea" d="M50 51 C85 46 115 46 150 51 C115 55 85 55 50 51 Z" />
+              <clipPath id="rim-a"><path d="M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" /></clipPath><g clip-path="url(#rim-a)"><g class="card__liquid" data-pivot="100 49"><path class="fill fill-tea" d="M10 50 C60 45 140 45 190 50 L190 90 L10 90 Z" /></g></g>
               <path class="fill drip" d="M70 54 L70 78 C70 86 80 86 80 78 L80 55 Z" />
               <path class="draw" pathLength="1" d="M45 52 C49 105 55 155 62 196 C63 201 67 204 72 204 L128 204 C133 204 137 201 138 196 C145 155 151 105 155 52" />
               <path class="draw" pathLength="1" d="M40 50 C80 42 120 42 160 50 C120 58 80 58 40 50 Z" />
               <path class="draw" pathLength="1" d="M51 100 C85 105 115 105 149 100 M56 145 C85 150 115 150 144 145" />
               <path class="draw" pathLength="1" d="M70 56 L70 78 C70 86 80 86 80 78 L80 57" />
-              <path class="draw" pathLength="1" d="M84 34 C72 22 94 14 82 2 M118 34 C106 22 128 14 116 2" />
+              <path class="draw card__steam" pathLength="1" d="M84 34 C72 22 94 14 82 2 M118 34 C106 22 128 14 116 2" />
               <path class="draw stroke-saffron" pathLength="1" d="M22 40 l14 10 M18 70 l16 0 M178 40 l-14 10" />
             </svg>
+            </div>
             <h3>Classic Karak</h3>
             <p>The one from the cafeteria. Strong, sweet, cardamom-forward.</p>
             <span class="price">AED 7</span>
           </li>
           <li class="card">
-            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
-              <defs><clipPath id="cup-b"><path d="M50 50 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 150 50 Z" /></clipPath></defs>
+            <div class="card__art" aria-hidden="true">
+              <svg viewBox="0 0 200 220" class="doodle card__under"><g><path class="fill sticker-edge" d="M72 152 C68 118 92 82 118 84 C146 86 162 120 158 152 C158 190 72 190 72 152 Z" /></g><g><path class="fill sticker" d="M72 152 C68 118 92 82 118 84 C146 86 162 120 158 152 C158 190 72 190 72 152 Z" /></g><g><path class="fill fill-paper" d="M72 152 C72 188 158 188 158 152 Z" /><path class="fill ht" d="M128 152 C132 176 150 178 158 152 Z" /><path class="fill fill-saffron" d="M80 152 C88 122 142 122 150 152 Z" /></g><g><path class="draw" pathLength="1" d="M72 152 C72 188 158 188 158 152 Z" /><path class="draw" pathLength="1" d="M80 152 C88 122 142 122 150 152" /><path class="draw" pathLength="1" d="M96 140 c4 -6 8 -2 12 -8 M118 136 c4 4 8 -2 12 2 M104 128 c2 -6 8 -6 8 -10" /><path class="draw stroke-saffron thick" pathLength="1" d="M100 108 c4 -8 10 -6 12 -14 M126 110 c-2 -8 6 -12 4 -20 M140 124 c6 -4 4 -10 10 -12" /></g></svg>
+              <svg viewBox="0 0 200 220" class="doodle card__cup">
+              <defs><clipPath id="liq-b"><path d="M10 78 C60 86 140 86 190 78 L190 240 L10 240 Z" /></clipPath><clipPath id="cup-b"><path d="M50 50 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 150 50 Z" /></clipPath></defs>
               <path class="fill sticker-edge" d="M46 48 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 154 48 Z" />
               <path class="fill sticker" d="M46 48 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 154 48 Z" />
-              <path class="fill fill-tea" d="M56 80 C85 86 115 86 144 80 C140 130 136 170 130 198 L70 198 C64 170 60 130 56 80 Z" />
-              <rect class="fill ht" x="112" y="70" width="50" height="140" clip-path="url(#cup-b)" />
+              <g clip-path="url(#cup-b)"><g class="card__liquid" data-pivot="100 82">
+                <path class="fill fill-tea" d="M10 78 C60 86 140 86 190 78 L190 240 L10 240 Z" />
+                <path class="fill ht" d="M112 60 L200 60 L200 240 L112 240 Z" clip-path="url(#liq-b)" />
+                <path class="draw" pathLength="1" d="M10 78 C60 86 140 86 190 78" />
+                <path class="draw stroke-saffron" pathLength="1" d="M78 108 c6 4 10 0 14 6 M106 128 c6 -4 10 2 16 -2 M84 154 c4 6 10 2 12 8 M112 98 c4 4 8 0 10 6" />
+              </g></g>
               <path class="draw" pathLength="1" d="M50 50 C54 110 60 160 66 198 C67 203 71 206 76 206 L124 206 C129 206 133 203 134 198 C140 160 146 110 150 50" />
               <path class="draw" pathLength="1" d="M44 50 C82 45 118 45 156 50" />
-              <path class="draw" pathLength="1" d="M56 80 C85 86 115 86 144 80" />
-              <path class="draw stroke-saffron" pathLength="1" d="M78 108 c6 4 10 0 14 6 M106 128 c6 -4 10 2 16 -2 M84 154 c4 6 10 2 12 8 M112 98 c4 4 8 0 10 6" />
               <path class="draw glint" pathLength="1" d="M66 96 C68 130 72 160 76 186" />
               <path class="draw stroke-saffron" pathLength="1" d="M168 160 l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 Z" />
             </svg>
+            </div>
             <h3>Zafran Karak</h3>
             <p>Saffron steeped in the milk overnight. Served in a glass.</p>
             <span class="price">AED 10</span>
           </li>
           <li class="card">
-            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+            <div class="card__art" aria-hidden="true">
+              <svg viewBox="0 0 200 220" class="doodle card__under"><g><path class="fill sticker-edge" d="M76 132 C72 114 90 106 100 116 C102 98 122 94 126 110 C134 94 154 98 150 116 C166 118 168 140 152 146 C144 164 114 162 106 150 C92 160 76 152 76 132 Z" /></g><g><path class="fill sticker-edge" d="M108 182 a20 15 0 1 0 40 0 a20 15 0 1 0 -40 0 Z" /></g><g><path class="fill sticker" d="M76 132 C72 114 90 106 100 116 C102 98 122 94 126 110 C134 94 154 98 150 116 C166 118 168 140 152 146 C144 164 114 162 106 150 C92 160 76 152 76 132 Z" /></g><g><path class="fill sticker" d="M108 182 a20 15 0 1 0 40 0 a20 15 0 1 0 -40 0 Z" /></g><g><path class="fill fill-saffron" d="M76 132 C72 114 90 106 100 116 C102 98 122 94 126 110 C134 94 154 98 150 116 C166 118 168 140 152 146 C144 164 114 162 106 150 C92 160 76 152 76 132 Z" /><path class="fill ht" d="M126 110 C134 94 154 98 150 116 C166 118 168 140 152 146 C144 164 114 162 106 150 Z" /></g><g><path class="fill fill-paper" d="M108 182 a20 15 0 1 0 40 0 a20 15 0 1 0 -40 0 Z" /><path class="fill fill-saffron" d="M116 182 a12 8 0 1 0 24 0 a12 8 0 1 0 -24 0 Z" /></g><g><path class="draw" pathLength="1" d="M76 132 C72 114 90 106 100 116 C102 98 122 94 126 110 C134 94 154 98 150 116 C166 118 168 140 152 146 C144 164 114 162 106 150 C92 160 76 152 76 132 Z" /><path class="draw" pathLength="1" d="M100 116 c5 6 5 14 0 20 M126 110 c5 6 5 14 1 22 M150 116 c-4 6 -4 12 0 18" /></g><g><path class="draw" pathLength="1" d="M108 182 a20 15 0 1 0 40 0 a20 15 0 1 0 -40 0 Z" /><path class="draw" pathLength="1" d="M116 182 a12 8 0 1 0 24 0 a12 8 0 1 0 -24 0 Z" /></g></svg>
+              <svg viewBox="0 0 200 220" class="doodle card__cup">
               <defs><clipPath id="cup-c"><path d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" /></clipPath></defs>
               <path class="fill sticker-edge" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z" />
               <path class="fill sticker" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z" />
               <path class="fill fill-paper" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" />
               <path class="fill fill-saffron" d="M41 100 C75 105 105 105 139 100 L134 145 C105 150 75 150 46 145 Z" />
               <rect class="fill ht" x="108" y="40" width="50" height="170" clip-path="url(#cup-c)" />
-              <path class="fill fill-tea" d="M40 51 C75 46 105 46 140 51 C105 55 75 55 40 51 Z" />
+              <clipPath id="rim-c"><path d="M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z" /></clipPath><g clip-path="url(#rim-c)"><g class="card__liquid" data-pivot="90 49"><path class="fill fill-tea" d="M0 50 C50 45 130 45 180 50 L180 90 L0 90 Z" /></g></g>
               <path class="fill fill-saffron" d="M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z" />
               <path class="draw" pathLength="1" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52" />
               <path class="draw" pathLength="1" d="M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z" />
               <path class="draw" pathLength="1" d="M41 100 C75 105 105 105 139 100 M46 145 C75 150 105 150 134 145" />
               <path class="draw" pathLength="1" d="M140 196 c8 -16 26 -14 28 -2 c8 -8 20 -2 16 8 c-4 10 -36 12 -44 -6 Z M160 186 l2 8" />
-              <path class="draw" pathLength="1" d="M74 34 C62 22 84 14 72 2 M108 34 C96 22 118 14 106 2" />
+              <path class="draw card__steam" pathLength="1" d="M74 34 C62 22 84 14 72 2 M108 34 C96 22 118 14 106 2" />
             </svg>
+            </div>
             <h3>Ginger Karak</h3>
             <p>Fresh ginger, boiled in from the start. Clears a cold.</p>
             <span class="price">AED 8</span>
           </li>
           <li class="card">
-            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
-              <defs><clipPath id="cup-d"><path d="M60 96 L140 96 L134 198 L66 198 Z" /></clipPath></defs>
+            <div class="card__art" aria-hidden="true">
+              <svg viewBox="0 0 200 220" class="doodle card__under"><g transform="translate(100 150) rotate(-10)"><path class="fill sticker-edge" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /></g><g transform="translate(140 112) rotate(14) scale(0.8)"><path class="fill sticker-edge" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /></g><g transform="translate(150 172)"><path class="fill sticker-edge" d="M0 -16 C6 -6 10 0 10 6 C10 12 6 16 0 16 C-6 16 -10 12 -10 6 C-10 0 -6 -6 0 -16 Z" /></g><g transform="translate(100 150) rotate(-10)"><path class="fill sticker" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /></g><g transform="translate(140 112) rotate(14) scale(0.8)"><path class="fill sticker" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /></g><g transform="translate(150 172)"><path class="fill sticker" d="M0 -16 C6 -6 10 0 10 6 C10 12 6 16 0 16 C-6 16 -10 12 -10 6 C-10 0 -6 -6 0 -16 Z" /></g><g transform="translate(100 150) rotate(-10)"><path class="fill fill-paper" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /><path class="fill ht" d="M18 -14 L32 -28 L32 14 L18 28 Z" /></g><g transform="translate(140 112) rotate(14) scale(0.8)"><path class="fill fill-paper" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /><path class="fill ht" d="M18 -14 L32 -28 L32 14 L18 28 Z" /></g><g transform="translate(150 172)"><path class="fill fill-paper" d="M0 -16 C6 -6 10 0 10 6 C10 12 6 16 0 16 C-6 16 -10 12 -10 6 C-10 0 -6 -6 0 -16 Z" /></g><g transform="translate(100 150) rotate(-10)"><path class="draw" pathLength="1" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /><path class="draw" pathLength="1" d="M-24 -14 L18 -14 L32 -28 M18 -14 L18 28" /><path class="draw stroke-saffron" pathLength="1" d="M-14 -2 l0 14 M-6 -2 l0 6" /></g><g transform="translate(140 112) rotate(14) scale(0.8)"><path class="draw" pathLength="1" d="M-24 -14 L-10 -28 L32 -28 L32 14 L18 28 L-24 28 Z" /><path class="draw" pathLength="1" d="M-24 -14 L18 -14 L32 -28 M18 -14 L18 28" /><path class="draw stroke-saffron" pathLength="1" d="M-14 -2 l0 14 M-6 -2 l0 6" /></g><g transform="translate(150 172)"><path class="draw" pathLength="1" d="M0 -16 C6 -6 10 0 10 6 C10 12 6 16 0 16 C-6 16 -10 12 -10 6 C-10 0 -6 -6 0 -16 Z" /></g></svg>
+              <svg viewBox="0 0 200 220" class="doodle card__cup">
+              <defs><clipPath id="cup-d"><path d="M57 72 C60 120 64 165 68 199 L132 199 C136 165 140 120 143 72 Z" /></clipPath><clipPath id="liq-d"><path d="M10 94 C60 100 140 100 190 94 L190 240 L10 240 Z" /></clipPath></defs>
               <path class="fill sticker-edge" d="M55 70 C58 120 62 165 66 200 C67 204 70 206 74 206 L126 206 C130 206 133 204 134 200 C138 165 142 120 145 70 Z M48 70 C48 36 152 36 152 70 Z" />
               <path class="fill sticker" d="M55 70 C58 120 62 165 66 200 C67 204 70 206 74 206 L126 206 C130 206 133 204 134 200 C138 165 142 120 145 70 Z M48 70 C48 36 152 36 152 70 Z" />
-              <path class="fill fill-tea" d="M60 96 L140 96 L134 198 L66 198 Z" />
-              <rect class="fill ht" x="112" y="90" width="40" height="120" clip-path="url(#cup-d)" />
-              <path class="fill fill-paper" d="M74 120 l20 -4 l4 20 l-20 4 Z M106 140 l20 2 l-2 20 l-20 -2 Z M80 158 l18 -6 l6 18 l-18 6 Z" />
+              <g clip-path="url(#cup-d)"><g class="card__liquid" data-pivot="100 97">
+                <path class="fill fill-tea" d="M10 94 C60 100 140 100 190 94 L190 240 L10 240 Z" />
+                <path class="fill ht" d="M112 80 L200 80 L200 240 L112 240 Z" clip-path="url(#liq-d)" />
+                <path class="fill fill-paper" d="M74 120 l20 -4 l4 20 l-20 4 Z M106 140 l20 2 l-2 20 l-20 -2 Z M80 158 l18 -6 l6 18 l-18 6 Z" />
+                <path class="draw" pathLength="1" d="M74 120 l20 -4 l4 20 l-20 4 Z M106 140 l20 2 l-2 20 l-20 -2 Z M80 158 l18 -6 l6 18 l-18 6 Z" />
+                <path class="draw" pathLength="1" d="M10 94 C60 100 140 100 190 94" />
+              </g></g>
               <path class="draw" pathLength="1" d="M55 70 C58 120 62 165 66 200 C67 204 70 206 74 206 L126 206 C130 206 133 204 134 200 C138 165 142 120 145 70" />
               <path class="draw" pathLength="1" d="M48 70 C48 36 152 36 152 70 Z" />
-              <path class="draw" pathLength="1" d="M74 120 l20 -4 l4 20 l-20 4 Z M106 140 l20 2 l-2 20 l-20 -2 Z M80 158 l18 -6 l6 18 l-18 6 Z" />
               <path class="draw stroke-saffron thick" pathLength="1" d="M112 46 L130 6" />
-              <path class="draw" pathLength="1" d="M60 96 C90 100 112 100 140 96" />
               <path class="draw stroke-saffron" pathLength="1" d="M30 110 l14 4 M28 140 l16 -2 M170 110 l-14 4" />
             </svg>
+            </div>
             <h3>Cold Karak</h3>
             <p>Brewed double strength and poured over ice. For August.</p>
             <span class="price">AED 12</span>
           </li>
           <li class="card">
-            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+            <div class="card__art" aria-hidden="true">
+              <svg viewBox="0 0 200 220" class="doodle card__under"><g transform="translate(94 124) rotate(-18)"><path class="fill sticker-edge" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /></g><g transform="translate(142 116) rotate(20)"><path class="fill sticker-edge" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /></g><g transform="translate(122 174) rotate(84)"><path class="fill sticker-edge" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /></g><g transform="translate(94 124) rotate(-18)"><path class="fill sticker" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /></g><g transform="translate(142 116) rotate(20)"><path class="fill sticker" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /></g><g transform="translate(122 174) rotate(84)"><path class="fill sticker" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /></g><g transform="translate(94 124) rotate(-18)"><path class="fill fill-tea" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /><path class="fill ht" d="M4 -30 C16 -30 20 -10 20 4 C20 22 12 32 4 32 Z" /></g><g transform="translate(142 116) rotate(20)"><path class="fill fill-tea" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /><path class="fill ht" d="M4 -30 C16 -30 20 -10 20 4 C20 22 12 32 4 32 Z" /></g><g transform="translate(122 174) rotate(84)"><path class="fill fill-tea" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /><path class="fill ht" d="M4 -30 C16 -30 20 -10 20 4 C20 22 12 32 4 32 Z" /></g><g transform="translate(94 124) rotate(-18)"><path class="draw" pathLength="1" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /><path class="draw glint" pathLength="1" d="M-9 -14 C-11 -4 -11 6 -7 14" /><path class="draw" pathLength="1" d="M0 -30 l2 -7" /></g><g transform="translate(142 116) rotate(20)"><path class="draw" pathLength="1" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /><path class="draw glint" pathLength="1" d="M-9 -14 C-11 -4 -11 6 -7 14" /><path class="draw" pathLength="1" d="M0 -30 l2 -7" /></g><g transform="translate(122 174) rotate(84)"><path class="draw" pathLength="1" d="M0 -30 C16 -30 20 -10 20 4 C20 22 12 32 0 32 C-12 32 -20 22 -20 4 C-20 -10 -16 -30 0 -30 Z" /><path class="draw glint" pathLength="1" d="M-9 -14 C-11 -4 -11 6 -7 14" /><path class="draw" pathLength="1" d="M0 -30 l2 -7" /></g></svg>
+              <svg viewBox="0 0 200 220" class="doodle card__cup">
               <defs><clipPath id="cup-e"><path d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" /></clipPath></defs>
               <path class="fill sticker-edge" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M142 190 c0 -14 22 -18 26 -4 c4 14 -26 18 -26 4 Z M160 204 c2 -14 26 -14 26 0 c0 14 -26 14 -26 0 Z" />
               <path class="fill sticker" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z M142 190 c0 -14 22 -18 26 -4 c4 14 -26 18 -26 4 Z M160 204 c2 -14 26 -14 26 0 c0 14 -26 14 -26 0 Z" />
               <path class="fill fill-paper" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52 Z" />
               <path class="fill fill-saffron" d="M41 100 C75 105 105 105 139 100 L134 145 C105 150 75 150 46 145 Z" />
               <rect class="fill ht" x="108" y="40" width="50" height="170" clip-path="url(#cup-e)" />
-              <path class="fill fill-tea" d="M40 51 C75 46 105 46 140 51 C105 55 75 55 40 51 Z" />
+              <clipPath id="rim-e"><path d="M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z" /></clipPath><g clip-path="url(#rim-e)"><g class="card__liquid" data-pivot="90 49"><path class="fill fill-tea" d="M0 50 C50 45 130 45 180 50 L180 90 L0 90 Z" /></g></g>
               <path class="fill fill-karak" d="M142 190 c0 -14 22 -18 26 -4 c4 14 -26 18 -26 4 Z M160 204 c2 -14 26 -14 26 0 c0 14 -26 14 -26 0 Z" />
               <path class="draw" pathLength="1" d="M35 52 C39 105 45 155 52 196 C53 201 57 204 62 204 L118 204 C123 204 127 201 128 196 C135 155 141 105 145 52" />
               <path class="draw" pathLength="1" d="M30 50 C70 42 110 42 150 50 C110 58 70 58 30 50 Z" />
               <path class="draw" pathLength="1" d="M41 100 C75 105 105 105 139 100 M46 145 C75 150 105 150 134 145" />
-              <path class="draw" pathLength="1" d="M74 34 C62 22 84 14 72 2 M108 34 C96 22 118 14 106 2" />
+              <path class="draw card__steam" pathLength="1" d="M74 34 C62 22 84 14 72 2 M108 34 C96 22 118 14 106 2" />
               <path class="draw stroke-saffron" pathLength="1" d="M170 60 l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 Z" />
             </svg>
+            </div>
             <h3>Date Karak</h3>
             <p>Sweetened with date syrup instead of sugar. Deeper, darker.</p>
             <span class="price">AED 10</span>
           </li>
           <li class="card">
-            <svg viewBox="0 0 200 220" class="doodle card__art" aria-hidden="true">
+            <div class="card__art" aria-hidden="true">
+              <svg viewBox="0 0 200 220" class="doodle card__under"><g><path class="fill sticker-edge" d="M70 140 C70 112 92 96 118 96 C146 96 164 116 164 140 C164 166 142 182 116 182 C90 182 70 166 70 140 Z" /></g><g transform="translate(160 186) rotate(12)"><path class="fill sticker-edge" d="M0 -12 L13 9 L-12 10 Z" /></g><g transform="translate(76 186) rotate(-30)"><path class="fill sticker-edge" d="M0 -12 L13 9 L-12 10 Z" /></g><g><path class="fill sticker" d="M70 140 C70 112 92 96 118 96 C146 96 164 116 164 140 C164 166 142 182 116 182 C90 182 70 166 70 140 Z" /></g><g transform="translate(160 186) rotate(12)"><path class="fill sticker" d="M0 -12 L13 9 L-12 10 Z" /></g><g transform="translate(76 186) rotate(-30)"><path class="fill sticker" d="M0 -12 L13 9 L-12 10 Z" /></g><g><path class="fill fill-paper" d="M70 140 C70 112 92 96 118 96 C146 96 164 116 164 140 C164 166 142 182 116 182 C90 182 70 166 70 140 Z" /><path class="fill ht" d="M140 100 C158 112 164 126 164 140 C164 166 142 182 116 182 C140 170 150 130 140 100 Z" /><path class="fill fill-saffron" d="M92 120 c6 -4 12 2 8 6 c-4 4 -12 0 -8 -6 Z M132 156 c6 -4 14 0 10 6 c-4 6 -14 2 -10 -6 Z M124 112 c4 -2 8 2 5 5 c-3 3 -8 0 -5 -5 Z" /></g><g transform="translate(160 186) rotate(12)"><path class="fill fill-saffron" d="M0 -12 L13 9 L-12 10 Z" /></g><g transform="translate(76 186) rotate(-30)"><path class="fill fill-saffron" d="M0 -12 L13 9 L-12 10 Z" /></g><g><path class="draw" pathLength="1" d="M70 140 C70 112 92 96 118 96 C146 96 164 116 164 140 C164 166 142 182 116 182 C90 182 70 166 70 140 Z" /><path class="draw" pathLength="1" d="M117 140 c0 -6 8 -6 8 0 c0 10 -16 10 -16 0 c0 -16 26 -16 26 0 c0 22 -36 22 -36 0 c0 -28 46 -28 46 0" /></g><g transform="translate(160 186) rotate(12)"><path class="draw" pathLength="1" d="M0 -12 L13 9 L-12 10 Z" /></g><g transform="translate(76 186) rotate(-30)"><path class="draw" pathLength="1" d="M0 -12 L13 9 L-12 10 Z" /></g></svg>
+              <svg viewBox="0 0 200 220" class="doodle card__cup">
               <g transform="translate(100 118) rotate(-24) scale(1.25 1.12) translate(-100 -120)">
                 <path class="fill sticker-edge" d="M72 50 C72 34 128 34 128 50 L128 180 C128 200 72 200 72 180 Z" />
                 <path class="fill sticker" d="M72 50 C72 34 128 34 128 50 L128 180 C128 200 72 200 72 180 Z" />
@@ -354,6 +381,7 @@
               </g>
               <path class="draw stroke-saffron" pathLength="1" d="M160 40 l14 -10 M166 66 l18 -2 M40 170 l-14 6" />
             </svg>
+            </div>
             <h3>Chips Oman Paratha</h3>
             <p>Flaky paratha, cheese, crushed chips. The karak's best friend.</p>
             <span class="price">AED 9</span>

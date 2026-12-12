@@ -264,6 +264,133 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     },
   })
 
+  /* Sideways input drives the same scroll the page uses, so the track,
+     the pin and the cup drawing all stay in step. Works while the menu is on
+     screen; it never moves the page past the menu. */
+  const st = slide.scrollTrigger
+  const menuEl = $('.menu')
+  const viewport = $('.menu__viewport')
+  const currentY = () => (lenis ? lenis.targetScroll : window.scrollY)
+  // pinned = the cards are locked in place; near = the menu is still on
+  // screen just above or below that, so a sideways move first eases the
+  // page into the pinned stretch instead of being ignored
+  const pinned = () => { const y = lenis ? lenis.animatedScroll : window.scrollY; return y >= st.start - 2 && y <= st.end + 2 }
+  const near = () => { const y = currentY(), slack = window.innerHeight * 0.75; return y >= st.start - slack && y <= st.end + slack }
+  const goTo = (y, immediate) => {
+    if (!pinned()) immediate = false // glide in, never jump
+    y = gsap.utils.clamp(st.start, st.end, y)
+    // programmatic: false makes Lenis treat it like a wheel: targets add up
+    if (lenis) lenis.scrollTo(y, { immediate, force: true, programmatic: false, lerp: lenis.options.lerp })
+    else window.scrollTo(0, y)
+  }
+
+  // Trackpad side-swipe or shift+wheel. Taking it also stops the browser's
+  // swipe-to-go-back while you're browsing the menu.
+  const onWheel = (e) => {
+    const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+    if (Math.abs(dx) <= Math.abs(e.deltaY) && !e.shiftKey) return
+    if (!near()) return
+    e.preventDefault()
+    e.stopPropagation()
+    goTo(currentY() + dx)
+  }
+  menuEl.addEventListener('wheel', onWheel, { passive: false })
+
+  // Drag with a mouse, or swipe sideways with a finger (vertical swipes
+  // still scroll the page: see touch-action in the CSS)
+  let drag = null
+  const onDown = (e) => {
+    if (e.button !== 0 || !near()) return
+    drag = { id: e.pointerId, x: e.clientX, from: gsap.utils.clamp(st.start, st.end, currentY()), lastX: e.clientX, lastT: e.timeStamp, v: 0, moved: false }
+  }
+  const onMove = (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    const dx = e.clientX - drag.x
+    if (!drag.moved && Math.abs(dx) < 6) return
+    if (!drag.moved) {
+      drag.moved = true
+      try { viewport.setPointerCapture(e.pointerId) } catch {}
+      viewport.classList.add('is-dragging')
+    }
+    const dt = Math.max(1, e.timeStamp - drag.lastT)
+    drag.v = (e.clientX - drag.lastX) / dt
+    drag.lastX = e.clientX
+    drag.lastT = e.timeStamp
+    goTo(drag.from - dx, true)
+  }
+  const onUp = (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    // let a flick carry on a little, like the page does
+    // (capped at about one card, so a hard flick doesn't skip the menu)
+    const fling = gsap.utils.clamp(-320, 320, drag.v * 260)
+    if (drag.moved && e.type === 'pointerup') goTo(currentY() - fling)
+    viewport.classList.remove('is-dragging')
+    // a tap (no drag) on a phone peels that cup's sticker; tap again to stick it back
+    if (!drag.moved && e.type === 'pointerup' && e.pointerType !== 'mouse') {
+      const card = e.target.closest('.card')
+      cards.forEach((c) => c !== card && c.classList.remove('is-peeled'))
+      card?.classList.toggle('is-peeled')
+    }
+    drag = null
+  }
+  viewport.addEventListener('pointerdown', onDown)
+  viewport.addEventListener('pointermove', onMove)
+  viewport.addEventListener('pointerup', onUp)
+  viewport.addEventListener('pointercancel', onUp)
+  viewport.classList.add('is-draggable')
+
+  /* Slosh: each cup leans away from the way the menu is moving, like a glass
+     carried a bit too fast, and steam trails behind. The tea has momentum of
+     its own: it piles up against the glass when the menu speeds up, rushes the
+     other way when it slows, and rocks a few times before it settles. The
+     speed is read from the track itself (Lenis smooths the scroll, the scrub
+     eases it), and a small spring lets each cup wobble to rest. */
+  const cups = $$('.card__art').map((art, i) => ({
+    lean: gsap.quickSetter(art, 'rotation', 'deg'),
+    steam: $$('.card__steam', art).map((el) => gsap.quickSetter(el, 'skewX', 'deg')),
+    tea: $$('.card__liquid', art).map((el) => gsap.quickSetter(el, 'rotation', 'deg')),
+    a: 0, v: 0,        // lean of the cup
+    t: 0, tv: 0,       // tilt of the tea inside it
+    k: 0.07 + (i % 3) * 0.012,  // slightly different springs, so they don't move as one
+    gain: 1 - (i % 2) * 0.18,
+  }))
+  $$('.card__art').forEach((art) => gsap.set(art, { transformOrigin: '50% 96%' }))
+  $$('.card__steam').forEach((el) => gsap.set(el, { transformOrigin: '50% 100%' }))
+  // each liquid tips around the middle of its surface (set in the markup)
+  $$('.card__liquid').forEach((el) => gsap.set(el, { svgOrigin: el.dataset.pivot }))
+  let lastX = 0, speed = 0, moving = false
+  const slosh = () => {
+    const x = gsap.getProperty(track, 'x')
+    const dx = x - lastX  // px this frame; negative = cards moving left
+    lastX = x
+    const prev = speed
+    speed += (dx - speed) * 0.3
+    const accel = speed - prev
+    const isMoving = Math.abs(speed) > 0.6
+    if (isMoving !== moving) { moving = isMoving; viewport.classList.toggle('is-moving', moving) }
+    const target = gsap.utils.clamp(-7, 7, -speed * 0.45)
+    cups.forEach((c) => {
+      c.v = (c.v + (target * c.gain - c.a) * c.k) * 0.9
+      c.a += c.v
+      c.lean(c.a)
+      c.steam.forEach((set) => set(c.a * 2.6))
+      // tea: a loosely damped spring pushed by acceleration, so it keeps
+      // sloshing after the cards stop. -c.a keeps it roughly level while the
+      // cup leans.
+      c.tv = (c.tv + accel * 0.6 - c.t * 0.05) * 0.94
+      c.t = gsap.utils.clamp(-16, 16, c.t + c.tv)
+      c.tea.forEach((set) => set(c.t - c.a * 0.8))
+    })
+  }
+  // only tick while the menu is on screen
+  ScrollTrigger.create({
+    trigger: '.menu', start: 'top bottom', end: () => `+=${distance() + window.innerHeight * 2}`,
+    onToggle: (self) => {
+      if (self.isActive) { lastX = gsap.getProperty(track, 'x'); gsap.ticker.add(slosh) }
+      else gsap.ticker.remove(slosh)
+    },
+  })
+
   // Each cup draws itself in as it slides into view
   const cards = $$('.card')
   const drawCard = (card) => {
@@ -288,49 +415,88 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     seen.observe(card)
   })
 
-  /* Footer wordmark: signed like a sign-painter's marker as you reach the bottom.
-     Each letter becomes its own <text> (placed where the browser put it, so the
-     kerning stays) whose outline is drawn on, then flooded with ink. The saffron
-     dot is stamped last. Runs once. */
+  /* Footer wordmark: a shop sign on a fluorescent tube. It sits dark (you can
+     still read the switched-off tube), then switches on as you reach the
+     bottom: "Stay" stutters on like a tube catching its starter, "Karak"
+     struggles a beat longer, the saffron dot comes on last. After that it hums,
+     and now and then the Karak tube dips. Each word is a core (the tube) plus a
+     blurred copy behind it (the glow), built from the browser's own letter
+     positions so the kerning stays. */
   const signText = $('.footer__sign-text')
-  const signLetters = []
+  const signSvg = $('.footer__sign')
+  const signLetters = [] // everything built here, removed again in cleanup
   const buildSign = () => {
     const ns = 'http://www.w3.org/2000/svg'
     const y = signText.getAttribute('y')
+    const words = [[], [], []] // Stay, Karak, dot
+    let w = 0
     for (let i = 0; i < signText.getNumberOfChars(); i++) {
       const ch = signText.textContent[i]
-      if (ch === ' ') continue
-      const t = document.createElementNS(ns, 'text')
-      t.setAttribute('x', signText.getStartPositionOfChar(i).x)
-      t.setAttribute('y', y)
-      t.setAttribute('font-size', '100')
-      t.setAttribute('class', ch === '.' ? 'footer__letter dot' : 'footer__letter')
-      t.textContent = ch
-      signText.parentNode.appendChild(t)
-      signLetters.push(t)
+      if (ch === ' ') { w = 1; continue }
+      words[ch === '.' ? 2 : w].push({ ch, x: signText.getStartPositionOfChar(i).x })
     }
+    const group = (cls, letters) => {
+      const g = document.createElementNS(ns, 'g')
+      g.setAttribute('class', cls)
+      letters.forEach(({ ch, x }) => {
+        const t = document.createElementNS(ns, 'text')
+        t.setAttribute('x', x)
+        t.setAttribute('y', y)
+        t.setAttribute('font-size', '100')
+        t.textContent = ch
+        g.appendChild(t)
+      })
+      signSvg.appendChild(g)
+      signLetters.push(g)
+      return g
+    }
+    // all glows first, so no glow sits on top of another word's tube
+    const halos = words.map((letters, i) => group(`tube-halo${i === 2 ? ' dot' : ''}`, letters))
+    const cores = words.map((letters, i) => group(`tube-core${i === 2 ? ' dot' : ''}`, letters))
     signText.style.display = 'none'
+    return words.map((_, i) => ({ halo: halos[i], core: cores[i] }))
   }
+  let hum = null
   document.fonts.ready.then(() => {
-    buildSign()
-    const ink = signLetters.filter((t) => !t.classList.contains('dot'))
-    const dot = signLetters.find((t) => t.classList.contains('dot'))
-    const LEN = 700 // longer than any letter's outline, so each draws completely
-    gsap.set(ink, { strokeDasharray: LEN, strokeDashoffset: LEN, strokeWidth: 2.4, fillOpacity: 0 })
-    gsap.set(dot, { opacity: 0, scale: 2.4, transformOrigin: '50% 80%' })
-    const sign = gsap.timeline({
-      paused: true,
-      onStart: () => $('.footer__sign').classList.add('boil'),           // marker wobble while drawing
-      onComplete: () => $('.footer__sign').classList.remove('boil'),     // crisp once signed
-    })
-    ink.forEach((t, i) => {
-      const at = i * 0.13
-      sign.to(t, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, at)
-          .to(t, { fillOpacity: 1, duration: 0.3, ease: 'power1.out' }, at + 0.42)
-          .to(t, { strokeWidth: 0, duration: 0.3 }, at + 0.6)
-    })
-    sign.to(dot, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(3)' }, '>-0.1')
-        .to(dot, { scaleY: 0.8, scaleX: 1.2, duration: 0.06, yoyo: true, repeat: 1 }, '>-0.05')
+    const tubes = buildSign()
+    // lit: 0 = switched off, 1 = fully on
+    const light = (tube, lit) => {
+      gsap.set(tube.halo, { opacity: lit })
+      gsap.set(tube.core, { opacity: 0.22 + 0.78 * lit })
+    }
+    tubes.forEach((t) => light(t, 0))
+    // A fluorescent start: a blink as the starter fires, a dark pause, a
+    // stutter, then on. `slow` stretches the struggle for the second tube.
+    const start = (tube, slow = 1) => {
+      const p = { lit: 0 }
+      return gsap.to(p, {
+        keyframes: [
+          { lit: 0.9, duration: 0.03 }, { lit: 0, duration: 0.06 },
+          { lit: 0, duration: 0.25 * slow },
+          { lit: 1, duration: 0.03 }, { lit: 0.15, duration: 0.05 },
+          { lit: 0.8, duration: 0.03 }, { lit: 0.3, duration: 0.07 * slow },
+          { lit: 1, duration: 0.25 },
+        ],
+        ease: 'none',
+        onUpdate: () => light(tube, p.lit),
+      })
+    }
+    const sign = gsap.timeline({ paused: true, onComplete: () => humLater() })
+      .add(start(tubes[0]), 0)
+      .add(start(tubes[1], 1.8), 0.45)
+      .add(start(tubes[2], 0.6), 1.5)
+    // Once lit, the Karak tube dips now and then, like an old tube in a cafeteria
+    const humLater = () => {
+      hum = gsap.delayedCall(gsap.utils.random(5, 9), () => {
+        const p = { lit: 1 }
+        gsap.to(p, {
+          keyframes: [{ lit: 0.35, duration: 0.05 }, { lit: 1, duration: 0.04 }, { lit: 0.6, duration: 0.06 }, { lit: 1, duration: 0.12 }],
+          ease: 'none',
+          onUpdate: () => light(tubes[1], p.lit),
+          onComplete: humLater,
+        })
+      })
+    }
     ScrollTrigger.create({ trigger: '.footer', start: 'top 70%', once: true, onEnter: () => sign.play() })
     ScrollTrigger.refresh()
   })
@@ -346,8 +512,17 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     potEl.removeAttribute('transform')
     potEl.style.opacity = ''
     seen.disconnect()
+    menuEl.removeEventListener('wheel', onWheel)
+    viewport.removeEventListener('pointerdown', onDown)
+    viewport.removeEventListener('pointermove', onMove)
+    viewport.removeEventListener('pointerup', onUp)
+    viewport.removeEventListener('pointercancel', onUp)
+    viewport.classList.remove('is-draggable', 'is-dragging', 'is-moving')
+    gsap.ticker.remove(slosh)
+    cards.forEach((c) => c.classList.remove('is-peeled'))
     clearInterval(boil)
     title.classList.remove('is-lightbox')
+    hum?.kill()
     signLetters.forEach((t) => t.remove())
     signLetters.length = 0
     signText.style.display = ''
